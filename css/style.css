@@ -978,6 +978,10 @@ body.is-loaded .page-hero__bg video {
   transition: opacity 0.9s var(--ease-smooth) 0.08s, transform 0.9s var(--ease-smooth) 0.08s;
 }
 
+.page-hero--compact .page-hero__statement {
+  color: var(--color-white);
+}
+
 .page-hero__statement {
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   font-weight: 400;
@@ -3658,6 +3662,9 @@ body.is-loaded .page-hero__content > div {
   background: var(--color-surface-1);
   border-radius: 8px;
   padding: clamp(28px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .form-row {
@@ -3695,6 +3702,23 @@ body.is-loaded .page-hero__content > div {
 
 .form-input:focus {
   border-color: var(--color-orange);
+}
+
+select.form-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e8590c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  text-overflow: ellipsis;
+}
+
+select.form-input option {
+  background-color: #0e1118;
+  color: #ffffff;
 }
 
 textarea.form-input {
@@ -4993,6 +5017,10 @@ textarea.form-input {
   display: flex;
 }
 
+.is-subpage .skills-list--full {
+  grid-column: 1 / -1;
+}
+
 .is-subpage .skills-item {
   border-bottom: 1px solid var(--light-outline);
   flex-direction: column;
@@ -5553,6 +5581,29 @@ textarea.form-input {
   position: relative;
 }
 
+.is-subpage .circle-button--wide {
+  grid-template-rows: 1fr 36px 1fr;
+}
+
+.is-subpage .circle-button--wide .circle-link-text {
+  position: absolute;
+  right: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(320px, 54vw);
+  height: auto;
+  padding-right: 0;
+  white-space: normal;
+  text-align: right;
+  letter-spacing: 1.4px;
+  line-height: 1.45;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
 .is-subpage .arrow {
   width: 12px;
   min-width: 12px;
@@ -5996,6 +6047,8 @@ textarea.form-input {
     grid-template-columns: 1fr;
     justify-items: end;
     margin-right: 0;
+    padding-top: 20px;
+    padding-right: 16px;
     padding-bottom: 72px;
   }
 
@@ -6025,6 +6078,15 @@ textarea.form-input {
   .is-subpage .circle-link-text {
     padding-right: 36px;
     letter-spacing: 2.5px;
+    font-size: 10px;
+  }
+
+  .is-subpage .circle-button--wide .circle-link-text {
+    right: 34px;
+    width: min(260px, calc(100vw - 88px));
+    padding-right: 0;
+    letter-spacing: 1px;
+    line-height: 1.4;
     font-size: 10px;
   }
 
@@ -6455,6 +6517,16 @@ textarea.form-input {
   letter-spacing: -0.02em;
   color: var(--color-white);
   line-height: 1.15;
+}
+
+.destinos-wheel__caption-note {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--color-white-muted);
 }
 
 .destinos-wheel__footer {
