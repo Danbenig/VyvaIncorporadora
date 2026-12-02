@@ -1163,6 +1163,8 @@ body.is-loaded .page-hero__content > div {
   white-space: nowrap;
   justify-content: center;
   align-items: center;
+  flex-direction: column;
+  gap: 10px;
   padding-left: 36px;
   padding-right: 36px;
   font-size: 11px;
@@ -1176,6 +1178,14 @@ body.is-loaded .page-hero__content > div {
 .text-block {
   text-align: center;
   line-height: 20px;
+}
+
+.logo-title__sub {
+  font-size: 9.5px;
+  letter-spacing: 3.5px;
+  color: var(--color-orange);
+  text-align: center;
+  line-height: 1.4;
 }
 
 .hero-bottom {
