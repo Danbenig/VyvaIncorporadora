@@ -2311,32 +2311,105 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     mm.add('(max-width: 768px)', () => {
-      const { masterTL, slideRestTimes, applyActiveFromTime } = buildTimeline(true);
       let mobileTargetIndex = 0;
-      let mobileNavTween = null;
+      let mobileTransitionTL = null;
 
-      getCurrentSlideIndex = () => mobileTargetIndex;
-      navigateToSlide = (targetIdx) => {
-        const wrapped = ((targetIdx % slides.length) + slides.length) % slides.length;
-        if (wrapped === mobileTargetIndex) return;
-        mobileTargetIndex = wrapped;
-        if (mobileNavTween) mobileNavTween.kill();
-        mobileNavTween = gsap.to(masterTL, {
-          time: slideRestTimes[wrapped],
-          duration: 0.85,
-          ease: 'power2.inOut',
-          overwrite: true,
-          onUpdate: () => applyActiveFromTime(masterTL.time(), false),
-          onComplete: () => {
-            applyActiveFromTime(masterTL.time(), true);
-            mobileNavTween = null;
-          },
+      const initMobileSlides = () => {
+        currentActiveIndex = 0;
+        updateSlideIndicators(0, false);
+        slides.forEach((slide, i) => {
+          gsap.set(slide, { zIndex: i === 0 ? 3 : 1, autoAlpha: i === 0 ? 1 : 0 });
+          gsap.set(outerWrappers[i], { xPercent: 0, yPercent: 0 });
+          gsap.set(innerWrappers[i], { xPercent: 0, yPercent: 0 });
+          gsap.set(bgs[i], { xPercent: 0, yPercent: 0, scale: 1 });
+          gsap.set(contents[i], { x: 0, y: 0, opacity: i === 0 ? 1 : 0 });
         });
       };
 
+      initMobileSlides();
+      getCurrentSlideIndex = () => mobileTargetIndex;
+
+      navigateToSlide = (targetIdx) => {
+        const direction = targetIdx >= mobileTargetIndex ? 1 : -1;
+        const wrapped = ((targetIdx % slides.length) + slides.length) % slides.length;
+        if (wrapped === mobileTargetIndex) return;
+
+        const fromIdx = mobileTargetIndex;
+        mobileTargetIndex = wrapped;
+
+        if (mobileTransitionTL) {
+          mobileTransitionTL.kill();
+        }
+
+        slides.forEach((slide, i) => {
+          if (i !== fromIdx && i !== wrapped) {
+            gsap.set(slide, { zIndex: 1, autoAlpha: 0 });
+          }
+        });
+
+        gsap.set(slides[fromIdx], { zIndex: 2, autoAlpha: 1 });
+        gsap.set(slides[wrapped], { zIndex: 3, autoAlpha: 1 });
+
+        currentActiveIndex = wrapped;
+        updateSlideIndicators(wrapped, true);
+
+        mobileTransitionTL = gsap.timeline({
+          onComplete: () => {
+            gsap.set(slides[fromIdx], { zIndex: 1, autoAlpha: 0 });
+            gsap.set(outerWrappers[fromIdx], { xPercent: 0, yPercent: 0 });
+            gsap.set(innerWrappers[fromIdx], { xPercent: 0, yPercent: 0 });
+            gsap.set(bgs[fromIdx], { xPercent: 0, yPercent: 0, scale: 1 });
+            gsap.set(contents[fromIdx], { x: 0, y: 0, opacity: 0 });
+            mobileTransitionTL = null;
+          },
+        });
+
+        mobileTransitionTL
+          .fromTo(
+            outerWrappers[wrapped],
+            { xPercent: 100 * direction, yPercent: 0 },
+            { xPercent: 0, duration: 0.72, ease: 'power2.inOut' },
+            0
+          )
+          .fromTo(
+            innerWrappers[wrapped],
+            { xPercent: -100 * direction, yPercent: 0 },
+            { xPercent: 0, duration: 0.72, ease: 'power2.inOut' },
+            0
+          )
+          .fromTo(
+            bgs[wrapped],
+            { xPercent: 12 * direction, yPercent: 0, scale: 1.08 },
+            { xPercent: 0, scale: 1, duration: 0.72, ease: 'power2.out' },
+            0
+          )
+          .fromTo(
+            bgs[fromIdx],
+            { xPercent: 0, yPercent: 0, scale: 1 },
+            { xPercent: -12 * direction, scale: 1.05, duration: 0.72, ease: 'power2.inOut' },
+            0
+          )
+          .fromTo(
+            contents[fromIdx],
+            { x: 0, y: 0, opacity: 1 },
+            { x: -24 * direction, opacity: 0, duration: 0.3, ease: 'power2.in' },
+            0
+          )
+          .fromTo(
+            contents[wrapped],
+            { x: 28 * direction, y: 0, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.42, ease: 'power2.out' },
+            0.28
+          );
+      };
+
       return () => {
-        if (mobileNavTween) mobileNavTween.kill();
-        masterTL.kill();
+        if (mobileTransitionTL) mobileTransitionTL.kill();
+        slides.forEach((slide, i) => {
+          gsap.set([slide, outerWrappers[i], innerWrappers[i], bgs[i], contents[i]], {
+            clearProps: 'xPercent,x,yPercent,y,scale,opacity,autoAlpha,zIndex',
+          });
+        });
       };
     });
 
