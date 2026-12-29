@@ -28,7 +28,7 @@
 
   <!-- Typography & Master Stylesheet -->
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="is-subpage">
@@ -405,7 +405,15 @@
     </div>
 
     <section class="cta-banner clip is-video-embed">
-      <div style="padding-top:56.17021276595745%" class="w-embed-youtubevideo"><iframe class="embedly-embed" src="https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2F0ylVkU5TVJs%3Ffeature%3Doembed&amp;display_name=YouTube&amp;url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D0ylVkU5TVJs&amp;image=https%3A%2F%2Fi.ytimg.com%2Fvi%2F0ylVkU5TVJs%2Fhqdefault.jpg&amp;key=c4e54deccf4d4ec997a64902e9a30300&amp;type=text%2Fhtml&amp;schema=youtube" frameborder="0" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:auto" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Brazillian Party vlog 01"></iframe></div>
+      <div style="padding-top:56.17021276595745%;position:relative;" class="w-embed-youtubevideo js-youtube-facade" data-youtube-id="0ylVkU5TVJs" data-youtube-title="Brazillian Party vlog 01">
+        <img src="images/brazilian-party04.avif" alt="Brazillian Party — VIP Strategy" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.55);">
+        <button type="button" class="btn-roll btn-roll--outline trajectory-video-card__btn js-youtube-facade-btn" aria-label="Assistir vídeo Brazillian Party vlog 01">
+          <span class="btn-roll__inner">
+            <span class="btn-roll__text">Assistir</span>
+            <span class="btn-roll__text btn-roll__text--clone" aria-hidden="true">Assistir</span>
+          </span>
+        </button>
+      </div>
     </section>
 
     <section class="cta-banner clip is-action-intro">
@@ -510,6 +518,8 @@
           <ul class="footer__nav-list">
             <li><a href="contact.html" class="footer__nav-link">Contato Direto</a></li>
             <li><a href="index.html#ecossistema" class="footer__nav-link">Empresas do Grupo</a></li>
+            <li><a href="termos-de-uso.html" class="footer__nav-link">Termos de Uso</a></li>
+            <li><a href="politica-de-privacidade.html" class="footer__nav-link">Política de Privacidade</a></li>
           </ul>
         </div>
 
@@ -529,8 +539,8 @@
       </div>
 
       <div class="footer__bottom">
-        <span>&copy; 2026 VYVA Group. Todos os direitos reservados.</span>
-        <span>REAL ESTATE • HOSPITALITY • EXPERIENCES</span>
+        <span>&copy; 2026 VYVA Incorporadora Ltda. &ndash; CNPJ 61.866.369/0001-76. Todos os direitos reservados.</span>
+        <span class="footer__bottom-links"><a href="termos-de-uso.html">Termos de Uso</a> &middot; <a href="politica-de-privacidade.html">Política de Privacidade e Encarregado (LGPD)</a></span>
       </div>
     </div>
   </footer>
@@ -573,10 +583,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Observer.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="vendor/gsap/gsap.min.js"></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="vendor/gsap/Observer.min.js"></script>
+  <script src="vendor/lenis/lenis.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

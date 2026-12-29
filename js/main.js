@@ -2708,7 +2708,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function mountEmbed() {
       if (frameWrap.querySelector('iframe')) return;
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1&rel=0`;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1&rel=0`;
       iframe.title = 'Conheça nossa trajetória — Vídeo Institucional VYVA';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -2774,5 +2774,30 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       });
     }
+  })();
+
+  // --- 19. FACADE CLICK-TO-LOAD YOUTUBE NOCOOKIE (SUBPÁGINAS) ---
+  (function initYoutubeFacades() {
+    const facades = document.querySelectorAll('.js-youtube-facade[data-youtube-id]');
+    if (!facades.length) return;
+
+    facades.forEach((facade) => {
+      const btn = facade.querySelector('.js-youtube-facade-btn');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        if (facade.querySelector('iframe')) return;
+        const videoId = facade.getAttribute('data-youtube-id');
+        const title = facade.getAttribute('data-youtube-title') || 'Vídeo VYVA';
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+        iframe.title = title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
+        facade.innerHTML = '';
+        facade.appendChild(iframe);
+      });
+    });
   })();
 });
